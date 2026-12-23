@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mario Kart Track Randomizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="hero-bottone">
+        <button type="button" id="btn-random" class="btn-icona" aria-label="Randomize track">
+            <img src="MKWorld_Items_Icon.webp" alt="">
+        </button>
+        
+        <div class="corse-selector" role="group" aria-labelledby="corse-label">
+            <p id="corse-label" class="corse-label">Race Count:</p>
+            <div class="corse-bottoni">
+                <button type="button" class="btn-corse" data-race-count="3">3</button>
+                <button type="button" class="btn-corse" data-race-count="4">4</button>
+                <button type="button" class="btn-corse" data-race-count="5">5</button>
+                <button type="button" class="btn-corse" data-race-count="6">6</button>
+                <button type="button" class="btn-corse" data-race-count="8">8</button>
+                <button type="button" class="btn-corse" data-race-count="12">12</button>
+                <button type="button" class="btn-corse" data-race-count="16">16</button>
+                <button type="button" class="btn-corse" data-race-count="32">32</button>
+            </div>
+        </div>
+    </main>
+    <script src="Piste/piste.js"></script>
+    <script src="randomizer.js" defer></script>
+</body>
+</html>

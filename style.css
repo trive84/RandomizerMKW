@@ -1,0 +1,211 @@
+@font-face {
+    font-family: "NinDev-RaceFont";
+    src: url("NinDev-RaceFontMoveR.bfotf.ttf");
+    font-weight: normal;
+    font-style: normal;
+}
+
+body {
+    margin: 0;
+    background-image: url("BGMKW.jpeg");
+    background-repeat: repeat;
+    font-family: "NinDev-RaceFont", sans-serif;
+}
+
+.hero-bottone {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Card singola e card in griglia */
+.pista-card {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(8px, 2.5cqi, 14px);
+    animation: comparsa 0.25s ease-out;
+}
+
+.pista-card img {
+    width: clamp(240px, 50vmin, 480px);
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 5px solid #ffffff;
+    border-radius: 14px;
+    box-sizing: border-box;
+    display: block;
+}
+
+.pista-nome {
+    margin: 0;
+    color: #ffffff;
+    font-family: "NinDev-RaceFont", sans-serif;
+    font-size: clamp(1.2rem, 3.5vmin, 2rem);
+    text-align: center;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+}
+
+/* Griglia multipla: max 4 affiancate, righe incomplete centrate */
+.piste-grid {
+    --cols: 4;
+    --gap: clamp(24px, 3.6vmin, 46px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--gap);
+    width: min(1280px, 100%);
+}
+
+.piste-grid .pista-card {
+    flex: 0 1 calc((100% - var(--gap) * (var(--cols) - 1)) / var(--cols));
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.piste-grid .pista-card img {
+    width: 100%;
+    border-width: clamp(3px, 1.3cqi, 5px);
+    border-radius: clamp(8px, 3cqi, 14px);
+}
+
+.piste-grid .pista-nome {
+    font-size: clamp(0.75rem, 5.2cqi, 1.45rem);
+    letter-spacing: clamp(0px, 0.15cqi, 0.5px);
+    white-space: normal;
+}
+
+@media (max-width: 980px) {
+    .piste-grid {
+        --cols: 3;
+    }
+}
+
+@media (max-width: 720px) {
+    .piste-grid {
+        --cols: 2;
+    }
+}
+
+@media (max-width: 440px) {
+    .piste-grid {
+        --cols: 1;
+    }
+}
+
+/* Selettore numero di corse */
+.corse-selector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.corse-label {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(0.95rem, 2.2vmin, 1.35rem);
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+}
+
+.corse-bottoni {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    max-width: 720px;
+}
+
+.btn-corse {
+    font-family: "NinDev-RaceFont", sans-serif;
+    font-size: clamp(1rem, 2.4vmin, 1.45rem);
+    color: #ffffff;
+    background: linear-gradient(180deg, #ff6a1a 0%, #d93800 100%);
+    border: 3px solid #ffb703;
+    border-radius: 12px;
+    padding: 8px 18px;
+    min-width: 58px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #8a2400;
+    text-shadow: 0 2px 2px rgba(0, 0, 0, 0.65);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+}
+
+.btn-corse:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+}
+
+.btn-corse:active,
+.btn-corse.is-active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #8a2400, inset 0 2px 6px rgba(0, 0, 0, 0.35);
+    background: linear-gradient(180deg, #ffb703 0%, #e85d04 100%);
+    color: #1b110a;
+    text-shadow: none;
+}
+
+/* Bottone icona senza sfondo né ombra */
+.btn-icona {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+    transition: transform 0.15s ease;
+}
+
+.btn-icona img {
+    display: block;
+    width: clamp(140px, 32vmin, 420px);
+    height: auto;
+    object-fit: contain;
+    filter: brightness(1);
+    transition: filter 0.3s ease;
+}
+
+.btn-icona:hover,
+.btn-icona:focus-visible {
+    transform: scale(1.06);
+}
+
+.btn-icona:hover img,
+.btn-icona:focus-visible img {
+    filter: brightness(0.84);
+}
+
+.btn-icona:active {
+    transform: scale(0.97);
+}
+
+.btn-icona:active img {
+    filter: brightness(0.75);
+}
+
+.btn-icona:focus-visible {
+    outline: 3px solid #ffcc00;
+    outline-offset: 8px;
+    border-radius: 12px;
+}
+
+@keyframes comparsa {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
