@@ -30,7 +30,7 @@ const PISTE = [
   { "id": "mario-bros-circuit-2", "nome": "Mario Bros. Circuit 2", "img": "MKWorld_Mario_Bros._Circuit_2_Icon.webp" },
   { "id": "mario-circuit", "nome": "Mario Circuit", "img": "MKWorld_Mario_Circuit_icon.webp" },
   { "id": "moo-moo-meadows", "nome": "Moo Moo Meadows", "img": "MKWorld_Moo_Moo_Meadows_icon.webp" },
-  { "id": "peach-stadium-2", "nome": "Peach Stadium 2", "img": "MKWorld_Peach_Stadium_icon_2.webp" },
+  { "id": "peach-stadium-2", "nome": "Peach Stadium", "img": "MKWorld_Peach_Stadium_icon_2.webp" },
   { "id": "question-ruins", "nome": "Question Ruins", "img": "MKWorld_Question_Ruins_icon.webp" },
   { "id": "rainbow-road", "nome": "Rainbow Road", "img": "MKWorld_Rainbow_Road_icon.webp" },
   { "id": "salty-salty-speedway-2", "nome": "Salty Salty Speedway 2", "img": "MKWorld_Salty_Salty_Speedway_2_Icon.webp" },
